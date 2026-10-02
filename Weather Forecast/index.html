@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hava Durumu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video id="bg-video" autoplay loop muted playsinline></video>
+    <div class="video-overlay"></div>
+    <div class="app-container">
+        <header>
+            <h1>Hava Durumu</h1>
+            <div class="search-container">
+                <input type="text" id="city-input" placeholder="Bir şehir girin (örn. İzmir)...">
+                <button id="search-btn">Ara</button>
+                <button id="unit-toggle" class="unit-btn">°C/°F değitir</button>
+            </div>
+            
+        </header>
+        <div id="loading" class="status-msg hidden">Veriler yükleniyor...</div>
+        <div id="error-message" class="status-msg error hidden"></div>
+        <main id="weather-content" class="hidden">
+            <section id="current-weather" class="weather-card current-card">
+
+            </section>
+
+            <h2>5 Günlük Tahmin</h2>
+            <section id="forecast-grid" class="forecast-grid"></section>
+        </main>
+   </div>
+    <script src="script.js"></script>
+</body>
+</html>
