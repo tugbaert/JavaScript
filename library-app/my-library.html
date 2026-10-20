@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitaplığım — Sayfa Dijital Kütüphane</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/library.css">
+</head>
+<body data-page="my-library" data-guard="pending">
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
+
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <div>
+          <h1 class="page-head__title">Kitaplığım</h1>
+          <p class="page-head__text">Kişisel koleksiyonun ve okuma durumun burada. Bu veriler yalnızca sana aittir.</p>
+        </div>
+        <a class="btn btn--primary" href="index.html#kutuphane">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          Kütüphaneye Göz At
+        </a>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="stats-grid library-stats" aria-label="Kitaplık istatistikleri">
+        <div class="stat-card stat-card--info">
+          <span class="stat-card__icon" aria-hidden="true"><i data-lucide="library"></i></span>
+          <div>
+            <span class="stat-card__value" id="statTotal">0</span>
+            <span class="stat-card__label">Toplam kitap</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--success">
+          <span class="stat-card__icon" aria-hidden="true"><i data-lucide="circle-check"></i></span>
+          <div>
+            <span class="stat-card__value" id="statRead">0</span>
+            <span class="stat-card__label">Okunan kitap</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--warning">
+          <span class="stat-card__icon" aria-hidden="true"><i data-lucide="book-open"></i></span>
+          <div>
+            <span class="stat-card__value" id="statUnread">0</span>
+            <span class="stat-card__label">Okunmayan kitap</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="myBooksTitle">
+        <h2 class="visually-hidden" id="myBooksTitle">Kitaplığımdaki kitaplar</h2>
+
+        <div class="toolbar card" id="toolbar">
+          <div class="search-field" role="search">
+            <label class="visually-hidden" for="searchInput">Kitaplığımda ara</label>
+            <i data-lucide="search" class="search-field__icon" aria-hidden="true"></i>
+            <input
+              class="form-control"
+              type="text"
+              id="searchInput"
+              name="search"
+              placeholder="Kitaplığında kitap, yazar, kategori veya ISBN ara…"
+              autocomplete="off"
+              spellcheck="false"
+              inputmode="search"
+              enterkeyhint="search"
+              maxlength="100"
+            >
+            <button type="button" class="icon-btn icon-btn--sm search-field__clear" id="searchClear" aria-label="Aramayı temizle" hidden>
+              <i data-lucide="x" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="toolbar__row">
+            <div class="filter-block">
+              <span class="filter-label" id="statusFilterLabel">Okuma durumu</span>
+              <div class="filter-group" id="statusFilters" role="group" aria-labelledby="statusFilterLabel"></div>
+            </div>
+
+            <div class="sort-field">
+              <label class="form-label" for="sortSelect">Sırala</label>
+              <select class="form-control" id="sortSelect" name="sort" autocomplete="off"></select>
+            </div>
+          </div>
+
+          <div class="toolbar__result">
+            <p class="result-count" id="resultCount" aria-live="polite" tabindex="-1"></p>
+            <button type="button" class="btn btn--ghost btn--sm" id="clearFilters" hidden>
+              <i data-lucide="filter-x" aria-hidden="true"></i>
+              Filtreleri temizle
+            </button>
+          </div>
+        </div>
+
+        <ul class="book-grid book-grid--library" id="bookGrid"></ul>
+        <div id="emptyState" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>

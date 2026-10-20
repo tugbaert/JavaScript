@@ -1,0 +1,435 @@
+/* ==========================================================================
+   css/library.css — Ana kütüphane ve Kitaplığım sayfaları
+   (css/style.css ile birlikte yüklenir)
+   ========================================================================== */
+
+/* ---------- 1. Karşılama alanı ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 55%, #3b2a8f 100%);
+  color: var(--text-on-dark);
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::before {
+  top: -220px;
+  right: -140px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.5), transparent 65%);
+}
+
+.hero::after {
+  bottom: -260px;
+  left: -160px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.4), transparent 65%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: clamp(2.5rem, 6vw, 4.75rem) 0;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: #c7d2fe;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero__title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  color: #fff;
+}
+
+.hero__text {
+  max-width: 54ch;
+  margin: 0 0 1.75rem;
+  font-size: 1.1rem;
+  color: var(--text-on-dark-muted);
+}
+
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+  padding: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.hero-stat dt {
+  font-size: 0.85rem;
+  color: var(--text-on-dark-muted);
+}
+
+.hero-stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+}
+
+@media (max-width: 899.98px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stat {
+    padding: 0.8rem;
+  }
+
+  .hero-stat dd {
+    font-size: 1.5rem;
+  }
+
+  .hero__text {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- 2. Bölüm başlıkları ---------- */
+.catalog {
+  padding: 2.5rem 0 1rem;
+}
+
+.section-head {
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.section-text {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+}
+
+.library-stats {
+  margin-bottom: 2rem;
+}
+
+/* ---------- 3. Arama ve filtre çubuğu ---------- */
+.toolbar {
+  --toolbar-pad: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-bottom: 1.5rem;
+  padding: var(--toolbar-pad);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.toolbar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.filter-block {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.filter-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.35rem 0.5rem 0.35rem 0.95rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--text);
+  font: 600 0.9rem/1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.filter-chip__count {
+  min-width: 1.7rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.filter-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.filter-chip[aria-pressed='true'] .filter-chip__count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.sort-field {
+  display: flex;
+  flex: 0 1 260px;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 200px;
+}
+
+.toolbar__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.result-count {
+  margin: 0;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    --toolbar-pad: 1rem;
+  }
+
+  .sort-field {
+    flex: 1 1 100%;
+  }
+
+  /* Mobilde kategori düğmeleri yatay kaydırılır */
+  .filter-group--scroll {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--toolbar-pad) * -1);
+    padding: 0.25rem var(--toolbar-pad) 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+  }
+
+  .filter-group--scroll .filter-chip {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- 4. Kitap kartı ızgarası ---------- */
+.book-grid {
+  --card-min: 190px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-grid--library {
+  --card-min: 210px;
+}
+
+@media (max-width: 480px) {
+  .book-grid,
+  .book-grid--library {
+    --card-min: 148px;
+    gap: 1rem 0.85rem;
+  }
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+}
+
+.book-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+@media (hover: hover) {
+  .book-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .book-card:hover .book-card__media .cover {
+    transform: scale(1.03);
+  }
+}
+
+.book-card__media {
+  position: relative;
+  padding: 0.9rem 0.9rem 0;
+  background: linear-gradient(180deg, var(--surface-alt), var(--surface));
+}
+
+.book-card__media .cover {
+  box-shadow: 0 12px 22px -12px rgba(15, 23, 42, 0.55);
+  transition: transform 0.3s var(--ease);
+}
+
+.book-card__badge {
+  position: absolute;
+  top: 1.3rem;
+  left: 1.3rem;
+  z-index: 1;
+  box-shadow: var(--shadow-sm);
+}
+
+.book-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.book-card__title {
+  min-height: 2.6em;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.book-card__title-btn {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.book-card__title-btn:hover {
+  color: var(--accent);
+}
+
+.book-card__author {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip--more {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.book-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.book-card__actions .btn {
+  text-align: center;
+}
+
+/* İlk yüklemede kartlar sırayla belirir (her tuşta tekrarlanmaz) */
+.book-grid.is-initial .book-card {
+  animation: card-in 0.45s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 5. Boş durum alanı ---------- */
+#emptyState {
+  margin-bottom: 1rem;
+}

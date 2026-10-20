@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş Yap — Sayfa Dijital Kütüphane</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="login" data-guard="pending">
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
+
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="main" class="auth-main">
+    <div class="auth-layout">
+      <div class="auth-aside">
+        <span class="auth-aside__mark" aria-hidden="true"><i data-lucide="library"></i></span>
+        <p class="auth-aside__title">Tekrar hoş geldin</p>
+        <p class="auth-aside__text">Giriş yap; kitaplığına kaldığın yerden devam et ve okuma durumunu güncelle.</p>
+        <ul class="auth-features">
+          <li>
+            <span class="auth-features__icon" aria-hidden="true"><i data-lucide="bookmark-plus"></i></span>
+            Beğendiğin kitapları kişisel kitaplığına ekle
+          </li>
+          <li>
+            <span class="auth-features__icon" aria-hidden="true"><i data-lucide="circle-check"></i></span>
+            Okuduklarını ve okuyacaklarını takip et
+          </li>
+          <li>
+            <span class="auth-features__icon" aria-hidden="true"><i data-lucide="search"></i></span>
+            Kitaplığında anında arama yap
+          </li>
+        </ul>
+      </div>
+
+      <section class="auth-card" aria-labelledby="authTitle">
+        <h1 class="auth-card__title" id="authTitle">Giriş Yap</h1>
+        <p class="auth-card__subtitle">Hesabına e-posta adresin veya kullanıcı adınla giriş yap.</p>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginIdentifier">
+              E-posta veya kullanıcı adı <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="form-control"
+              type="text"
+              id="loginIdentifier"
+              name="identifier"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="254"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">
+              Parola <span class="required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-group">
+              <input
+                class="form-control"
+                type="password"
+                id="loginPassword"
+                name="password"
+                autocomplete="current-password"
+                maxlength="128"
+                required
+              >
+              <button
+                type="button"
+                class="icon-btn icon-btn--sm input-group__action"
+                data-toggle-password="loginPassword"
+                aria-label="Parolayı göster"
+                aria-pressed="false"
+              >
+                <i data-lucide="eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block">
+            <i data-lucide="log-in" aria-hidden="true"></i>
+            Giriş Yap
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Hesabın yok mu?
+          <a href="register.html" data-carry-next>Kayıt ol</a>
+        </p>
+
+        <div class="auth-note">
+          <i data-lucide="triangle-alert" aria-hidden="true"></i>
+          <p>
+            <strong>Demo sürümü:</strong> Hesap bilgileri yalnızca bu tarayıcıda saklanır ve güvenli bir sunucu sistemi değildir.
+            Gerçek parolanı kullanma. Demo yönetici bilgileri README dosyasındadır.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Yönetim Paneli — Sayfa Dijital Kütüphane</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="admin" data-guard="pending">
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
+
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <div>
+          <h1 class="page-head__title">Yönetim Paneli</h1>
+          <p class="page-head__text">Kataloğu ve kullanıcıları buradan yönet.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="admin-note" role="note">
+        <i data-lucide="triangle-alert" aria-hidden="true"></i>
+        <p>
+          <strong>Demo uyarısı:</strong> Yönetici yetkisi bu demoda tarayıcıda kontrol edilir. Tarayıcıdaki veriler değiştirilebildiği için bu bir güvenlik sınırı değildir; gerçek uygulamada yetkiler sunucuda doğrulanmalıdır.
+        </p>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Yönetim bölümleri">
+        <button type="button" class="admin-tab" role="tab" id="tab-dashboard" data-tab="dashboard" aria-selected="true" aria-controls="panel-dashboard">
+          <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+          Özet
+        </button>
+        <button type="button" class="admin-tab" role="tab" id="tab-books" data-tab="books" aria-selected="false" aria-controls="panel-books" tabindex="-1">
+          <i data-lucide="library" aria-hidden="true"></i>
+          Kitap Yönetimi
+        </button>
+        <button type="button" class="admin-tab" role="tab" id="tab-users" data-tab="users" aria-selected="false" aria-controls="panel-users" tabindex="-1">
+          <i data-lucide="users" aria-hidden="true"></i>
+          Kullanıcı Yönetimi
+        </button>
+      </div>
+
+      <!-- Özet -->
+      <section class="tab-panel" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" tabindex="0">
+        <div class="stats-grid">
+          <div class="stat-card stat-card--info">
+            <span class="stat-card__icon" aria-hidden="true"><i data-lucide="library"></i></span>
+            <div>
+              <span class="stat-card__value" id="statBooks">0</span>
+              <span class="stat-card__label">Toplam kitap</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon" aria-hidden="true"><i data-lucide="users"></i></span>
+            <div>
+              <span class="stat-card__value" id="statUsers">0</span>
+              <span class="stat-card__label">Kayıtlı kullanıcı</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon" aria-hidden="true"><i data-lucide="bookmark"></i></span>
+            <div>
+              <span class="stat-card__value" id="statEntries">0</span>
+              <span class="stat-card__label">Kişisel kitaplık kaydı</span>
+            </div>
+          </div>
+          <div class="stat-card stat-card--success">
+            <span class="stat-card__icon" aria-hidden="true"><i data-lucide="circle-check"></i></span>
+            <div>
+              <span class="stat-card__value" id="statRead">0</span>
+              <span class="stat-card__label">Okunmuş kitap</span>
+            </div>
+          </div>
+          <div class="stat-card stat-card--warning">
+            <span class="stat-card__icon" aria-hidden="true"><i data-lucide="book-open"></i></span>
+            <div>
+              <span class="stat-card__value" id="statUnread">0</span>
+              <span class="stat-card__label">Okunmamış kitap</span>
+            </div>
+          </div>
+        </div>
+        <p class="panel-hint">Kitaplık kaydı, okunmuş ve okunmamış sayıları tüm kullanıcıların kişisel kitaplık kayıtlarının toplamıdır.</p>
+
+        <div class="card dash-card">
+          <div class="panel-head">
+            <h2 class="panel-title">Son eklenen kitaplar</h2>
+            <button type="button" class="btn btn--primary btn--sm" id="dashAddBook">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              Yeni Kitap Ekle
+            </button>
+          </div>
+          <ul class="recent-list" id="recentBooks"></ul>
+        </div>
+      </section>
+
+      <!-- Kitap yönetimi -->
+      <section class="tab-panel" role="tabpanel" id="panel-books" aria-labelledby="tab-books" tabindex="0" hidden>
+        <div class="card admin-toolbar">
+          <div class="form-group search-field-wrap">
+            <label class="form-label" for="bookSearch">Kitap ara</label>
+            <div class="search-field" role="search">
+              <i data-lucide="search" class="search-field__icon" aria-hidden="true"></i>
+              <input
+                class="form-control"
+                type="text"
+                id="bookSearch"
+                name="bookSearch"
+                placeholder="Kitap adı, yazar veya ISBN…"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="100"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bookCategory">Kategori</label>
+            <select class="form-control" id="bookCategory" name="bookCategory" autocomplete="off"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bookSort">Sırala</label>
+            <select class="form-control" id="bookSort" name="bookSort" autocomplete="off"></select>
+          </div>
+
+          <button type="button" class="btn btn--primary" id="addBookBtn">
+            <i data-lucide="plus" aria-hidden="true"></i>
+            Yeni Kitap Ekle
+          </button>
+        </div>
+
+        <div class="admin-result">
+          <p class="result-count" id="bookResultCount" aria-live="polite" tabindex="-1"></p>
+          <button type="button" class="btn btn--ghost btn--sm" id="bookClearFilters" hidden>
+            <i data-lucide="filter-x" aria-hidden="true"></i>
+            Filtreleri temizle
+          </button>
+        </div>
+
+        <div class="table-wrap card" id="bookTableWrap">
+          <table class="data-table">
+            <caption class="visually-hidden">Katalogdaki kitaplar</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kapak</th>
+                <th scope="col">Kitap</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Yıl</th>
+                <th scope="col">ISBN</th>
+                <th scope="col">Sayfa</th>
+                <th scope="col">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="bookTableBody"></tbody>
+          </table>
+        </div>
+        <div id="bookEmpty" hidden></div>
+      </section>
+
+      <!-- Kullanıcı yönetimi -->
+      <section class="tab-panel" role="tabpanel" id="panel-users" aria-labelledby="tab-users" tabindex="0" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">Kayıtlı kullanıcılar</h2>
+          <p class="result-count" id="userCount" aria-live="polite" tabindex="-1"></p>
+        </div>
+
+        <div class="table-wrap card">
+          <table class="data-table">
+            <caption class="visually-hidden">Kayıtlı kullanıcılar</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ad soyad</th>
+                <th scope="col">Kullanıcı adı</th>
+                <th scope="col">E-posta</th>
+                <th scope="col">Rol</th>
+                <th scope="col">Durum</th>
+                <th scope="col">Kayıt tarihi</th>
+                <th scope="col">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+        <p class="panel-hint">
+          Kendi hesabını devre dışı bırakamaz veya silemezsin. Sistemdeki son etkin yönetici de silinemez ve devre dışı bırakılamaz.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+/* ==========================================================================
+   css/auth.css — Giriş ve kayıt sayfaları
+   (css/style.css ile birlikte yüklenir)
+   ========================================================================== */
+
+/* ---------- 1. Sayfa düzeni ---------- */
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 3.5rem) 1rem;
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(124, 58, 237, 0.12), transparent 70%),
+    radial-gradient(800px 400px at 0% 110%, rgba(79, 70, 229, 0.12), transparent 70%),
+    var(--bg);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  width: min(100%, 1040px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- 2. Tanıtım paneli ---------- */
+.auth-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(2rem, 4vw, 3rem);
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--navy-900) 0%, var(--navy-800) 55%, #3b2a8f 100%);
+  color: var(--text-on-dark);
+}
+
+.auth-aside::before {
+  content: '';
+  position: absolute;
+  top: -160px;
+  right: -140px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.55), transparent 65%);
+  pointer-events: none;
+}
+
+.auth-aside > * {
+  position: relative;
+}
+
+.auth-aside__mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.auth-aside__mark .lucide,
+.auth-aside__mark i[data-lucide] {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.auth-aside__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.auth-aside__text {
+  margin: 0;
+  color: var(--text-on-dark-muted);
+}
+
+.auth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.auth-features__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #c7d2fe;
+}
+
+/* ---------- 3. Form kartı ---------- */
+.auth-card {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.auth-card__title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.auth-card__subtitle {
+  margin: 0 0 1.75rem;
+  color: var(--text-muted);
+}
+
+.auth-form .btn[type='submit'] {
+  margin-top: 0.4rem;
+}
+
+.auth-switch {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.auth-switch a {
+  font-weight: 600;
+}
+
+.auth-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid #fcd9a1;
+  border-radius: var(--radius-sm);
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.auth-note .lucide,
+.auth-note i[data-lucide] {
+  margin-top: 0.15rem;
+}
+
+.auth-note p {
+  margin: 0;
+}
+
+/* ---------- 4. Responsive ---------- */
+@media (max-width: 820px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-main {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .auth-layout {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

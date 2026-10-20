@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayıt Ol — Sayfa Dijital Kütüphane</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="register" data-guard="pending">
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
+
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="main" class="auth-main">
+    <div class="auth-layout">
+      <div class="auth-aside">
+        <span class="auth-aside__mark" aria-hidden="true"><i data-lucide="book-marked"></i></span>
+        <p class="auth-aside__title">Kendi kitaplığını oluştur</p>
+        <p class="auth-aside__text">Ücretsiz bir demo hesap oluştur ve okuma alışkanlıklarını düzenli şekilde takip et.</p>
+        <ul class="auth-features">
+          <li>
+            <span class="auth-features__icon" aria-hidden="true"><i data-lucide="bookmark-plus"></i></span>
+            Sana özel bir kişisel kitaplık
+          </li>
+          <li>
+            <span class="auth-features__icon" aria-hidden="true"><i data-lucide="circle-check"></i></span>
+            Okundu / okunmadı takibi
+          </li>
+          <li>
+            <span class="auth-features__icon" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+            Parolan düz metin olarak saklanmaz
+          </li>
+        </ul>
+      </div>
+
+      <section class="auth-card" aria-labelledby="authTitle">
+        <h1 class="auth-card__title" id="authTitle">Kayıt Ol</h1>
+        <p class="auth-card__subtitle">Birkaç bilgiyle hesabını oluştur.</p>
+
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="registerFullName">
+                Ad soyad <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="form-control"
+                type="text"
+                id="registerFullName"
+                name="fullName"
+                autocomplete="name"
+                maxlength="60"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="registerUsername">
+                Kullanıcı adı <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="form-control"
+                type="text"
+                id="registerUsername"
+                name="username"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="20"
+                aria-describedby="registerUsernameHint"
+                required
+              >
+              <p class="form-hint" id="registerUsernameHint">3-20 karakter: harf (a-z), rakam, nokta ve alt çizgi. Türkçe karakter kullanılamaz.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="registerEmail">
+              E-posta adresi <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="form-control"
+              type="email"
+              id="registerEmail"
+              name="email"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="254"
+              required
+            >
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="registerPassword">
+                Parola <span class="required" aria-hidden="true">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  class="form-control"
+                  type="password"
+                  id="registerPassword"
+                  name="password"
+                  autocomplete="new-password"
+                  maxlength="128"
+                  aria-describedby="registerPasswordHint"
+                  required
+                >
+                <button
+                  type="button"
+                  class="icon-btn icon-btn--sm input-group__action"
+                  data-toggle-password="registerPassword"
+                  aria-label="Parolayı göster"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="form-hint" id="registerPasswordHint">En az 8 karakter; en az bir harf ve bir rakam içermeli.</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="registerPasswordConfirm">
+                Parola tekrarı <span class="required" aria-hidden="true">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  class="form-control"
+                  type="password"
+                  id="registerPasswordConfirm"
+                  name="passwordConfirm"
+                  autocomplete="new-password"
+                  maxlength="128"
+                  required
+                >
+                <button
+                  type="button"
+                  class="icon-btn icon-btn--sm input-group__action"
+                  data-toggle-password="registerPasswordConfirm"
+                  aria-label="Parolayı göster"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block">
+            <i data-lucide="user-plus" aria-hidden="true"></i>
+            Hesap Oluştur
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Zaten hesabın var mı?
+          <a href="login.html" data-carry-next>Giriş yap</a>
+        </p>
+
+        <div class="auth-note">
+          <i data-lucide="triangle-alert" aria-hidden="true"></i>
+          <p>
+            <strong>Demo sürümü:</strong> Hesap bilgileri yalnızca bu tarayıcıda (localStorage) saklanır; gerçek bir sunucu güvenliği sağlamaz.
+            Başka sitelerde kullandığın bir parolayı burada kullanma.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>
